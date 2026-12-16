@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peekaboo Prism — Spot the Sneaky Swap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100'%3E%3Ccircle cx='38' cy='50' r='30' fill='%2322c55e'/%3E%3Ccircle cx='66' cy='50' r='30' fill='%23db2777' fill-opacity='.75'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="logo">PEEKABOO<br><span>PRISM</span></div>
+      <div class="scene-tag"><b id="sceneName">Coral Cove</b><small id="modeName">STORY</small></div>
+    </div>
+    <div id="counter" aria-live="polite">
+      <div class="count-found">FOUND <b id="foundN">0/8</b></div>
+      <div class="count-left"><b id="leftN">8</b> LEFT</div>
+    </div>
+    <div class="meters">
+      <div class="meter" id="timerBox"><label>TIME</label><b id="timer">3:00</b></div>
+      <div class="meter"><label>SCORE</label><b id="score">0</b></div>
+      <div class="meter combo" id="comboBox"><label>COMBO</label><b id="combo">×1</b></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section class="panel-wrap" id="wrapL">
+      <canvas id="panelL" width="600" height="600"></canvas>
+      <canvas id="prismCanvas" width="600" height="600" hidden></canvas>
+      <div class="prism-tag" id="prismTag" hidden>PRISM PEEK — ghost overlay</div>
+      <div class="layer" id="layerL"></div>
+      <div class="panel-label">ORIGINAL</div>
+    </section>
+    <section class="panel-wrap" id="wrapR">
+      <canvas id="panelR" width="600" height="600"></canvas>
+      <div class="layer" id="layerR"></div>
+      <div class="panel-label swap">SNEAKY SWAP</div>
+    </section>
+  </main>
+
+  <footer id="bar">
+    <button id="btnMenu" class="btn ghost">☰ Scenes</button>
+    <button id="btnHint" class="btn hint">💡 Hint <small id="hintState">−150</small></button>
+    <button id="btnPrism" class="btn prism">◆ Hold: Prism Peek <small id="prismState">×3</small></button>
+    <div id="pips" aria-label="differences found"></div>
+    <div id="msg">Click a difference on either picture!</div>
+    <button id="btnSound" class="btn ghost">🔊</button>
+  </footer>
+
+  <div id="menu" class="overlay">
+    <div class="menu-card">
+      <h1>PEEKABOO <span>PRISM</span></h1>
+      <p class="tag">Spot the sneaky swap! Two near-identical dioramas, <b>8 swaps</b> hiding in each.
+        Hold <b>SPACE</b> for a <b>Prism Peek</b> — the swap ghosts over the original and the changes shimmer.</p>
+      <div class="modes" id="modes">
+        <button data-mode="story" class="mode sel"><b>📖 STORY</b><small>3:00 a scene · unlock the next · earn ★★★</small></button>
+        <button data-mode="blitz" class="mode"><b>⚡ BLITZ</b><small>90 seconds · combo chains pay double</small></button>
+        <button data-mode="zen" class="mode"><b>🍵 ZEN</b><small>No clock, no penalties, just looking</small></button>
+      </div>
+      <div id="sceneGrid"></div>
+      <p class="keys">Mouse: click a swap &nbsp;·&nbsp; Keys: <b>←↑↓→ / WASD</b> move the twin cursor, <b>Enter</b> tap,
+        <b>H</b> hint, hold <b>Space</b> prism, <b>Esc</b> scenes. Wrong taps cost time — chain finds to raise the combo!</p>
+    </div>
+  </div>
+
+  <div id="endcard" class="overlay" hidden>
+    <div class="end-box">
+      <h2 id="endTitle">Scene Clear!</h2>
+      <div id="endStars">★★★</div>
+      <p id="endText"></p>
+      <div class="end-btns">
+        <button id="btnNext" class="btn big">Next scene ▶</button>
+        <button id="btnRetry" class="btn big ghost2">↻ Replay</button>
+        <button id="btnScenes" class="btn big ghost2">☰ Scenes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
